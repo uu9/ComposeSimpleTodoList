@@ -1,5 +1,6 @@
 package org.github.uu9.reorderable
 
+import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.forEachGesture
 import androidx.compose.ui.Modifier
@@ -10,20 +11,18 @@ import androidx.compose.ui.input.pointer.pointerInput
 fun Modifier.detectReorder(state: ReorderableState<*>) =
     this.then(
         Modifier.pointerInput(Unit) {
-            forEachGesture {
-                awaitPointerEventScope {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    var drag: PointerInputChange?
-                    var overSlop = Offset.Zero
-                    do {
-                        drag = awaitPointerSlopOrCancellation(down.id, down.type) { change, over ->
-                            change.consume()
-                            overSlop = over
-                        }
-                    } while (drag != null && !drag.isConsumed)
-                    if (drag != null) {
-                        state.interactions.trySend(StartDrag(down.id, overSlop))
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                var drag: PointerInputChange?
+                var overSlop = Offset.Zero
+                do {
+                    drag = awaitPointerSlopOrCancellation(down.id, down.type) { change, over ->
+                        change.consume()
+                        overSlop = over
                     }
+                } while (drag != null && !drag.isConsumed)
+                if (drag != null) {
+                    state.interactions.trySend(StartDrag(down.id, overSlop))
                 }
             }
         }

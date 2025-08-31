@@ -12,7 +12,7 @@ fun main() = application {
     Window(
         state = WindowState(
             position = WindowPosition.Aligned(alignment = Alignment.TopEnd),
-            size = DpSize(100.dp, 300.dp)
+            size = DpSize(210.dp, 300.dp)
         ),
         onCloseRequest = ::exitApplication,
         title = "TodoList",

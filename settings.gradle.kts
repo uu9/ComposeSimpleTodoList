@@ -1,5 +1,3 @@
-import java.net.URI
-
 rootProject.name = "TodoList"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
@@ -19,8 +17,8 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
-        // maven { url = URI("https://mirrors.cloud.tencent.com/nexus/repository/maven-public") }
-        maven { url = URI("https://maven.aliyun.com/repository/public") }
+        // maven { url = uri("https://mirrors.cloud.tencent.com/nexus/repository/maven-public") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
