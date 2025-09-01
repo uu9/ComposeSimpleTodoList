@@ -34,7 +34,12 @@ import org.github.uu9.reorderable.reorderable
 import org.github.uu9.viewmodels.CheckItem
 import org.github.uu9.viewmodels.CheckViewModel
 import org.github.uu9.viewmodels.EditType
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import todolist.composeapp.generated.resources.Res
+import todolist.composeapp.generated.resources.add
+import todolist.composeapp.generated.resources.delete
+import todolist.composeapp.generated.resources.edit
 
 
 @Composable
@@ -54,10 +59,15 @@ fun ReorderList(viewModel: CheckViewModel = viewModel()) {
     var dialogMode by remember { mutableStateOf(EditType.None) }
     var dialogInputText by remember { mutableStateOf("") }
     var dialogCurrentItemId by remember { mutableStateOf(0L) }
+
+    val stringAdd = stringResource(Res.string.add)
+    val stringEdit = stringResource(Res.string.edit)
+    val stringDelete = stringResource(Res.string.delete)
+
     ContextMenuArea(
         items = {
             listOf(
-                ContextMenuItem("添加") {
+                ContextMenuItem(stringAdd) {
                     dialogMode = EditType.Add
                     dialogInputText = ""
                 }
@@ -78,16 +88,16 @@ fun ReorderList(viewModel: CheckViewModel = viewModel()) {
                     ContextMenuArea(
                         items = {
                             listOf(
-                                ContextMenuItem("添加") {
+                                ContextMenuItem(stringAdd) {
                                     dialogMode = EditType.Add
                                     dialogInputText = ""
                                 },
-                                ContextMenuItem("修改") {
+                                ContextMenuItem(stringEdit) {
                                     dialogMode = EditType.Edit
                                     dialogInputText = item.text
                                     dialogCurrentItemId = item.id
                                 },
-                                ContextMenuItem("删除") {
+                                ContextMenuItem(stringDelete) {
                                     viewModel.removeItem(item.id)
                                 }
                             )

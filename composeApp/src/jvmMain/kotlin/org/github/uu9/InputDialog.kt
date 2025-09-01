@@ -1,9 +1,12 @@
 package org.github.uu9
 
-import androidx.compose.material.minimumInteractiveComponentSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
+import org.jetbrains.compose.resources.stringResource
+import todolist.composeapp.generated.resources.Res
+import todolist.composeapp.generated.resources.add_item_title
+import todolist.composeapp.generated.resources.cancel
+import todolist.composeapp.generated.resources.confirm
 
 @Composable
 fun InputDialog(
@@ -15,7 +18,7 @@ fun InputDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("添加新项目") },
+        title = { Text(stringResource(Res.string.add_item_title)) },
         text = {
             TextField(
                 value = inputText,
@@ -30,12 +33,12 @@ fun InputDialog(
                     onDismiss()
                 }
             ) {
-                Text("确认")
+                Text(stringResource(Res.string.confirm))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("取消")
+                Text(stringResource(Res.string.cancel))
             }
         }
     )

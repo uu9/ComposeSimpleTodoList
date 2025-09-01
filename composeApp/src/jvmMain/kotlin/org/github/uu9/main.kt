@@ -8,6 +8,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
+import org.jetbrains.compose.resources.stringResource
+import todolist.composeapp.generated.resources.Res
+import todolist.composeapp.generated.resources.always_on_top
+import todolist.composeapp.generated.resources.app_name
+import todolist.composeapp.generated.resources.settings
 
 fun main() = application {
     var alwaysOnTop by remember { mutableStateOf(false)}
@@ -17,13 +22,13 @@ fun main() = application {
             size = DpSize(210.dp, 300.dp)
         ),
         onCloseRequest = ::exitApplication,
-        title = "Todo List",
+        title = stringResource(Res.string.app_name),
         alwaysOnTop = alwaysOnTop
     ) {
         MenuBar {
-            Menu("设置") {
+            Menu(stringResource(Res.string.settings)) {
                 CheckboxItem(
-                    text = "总在最上",
+                    text = stringResource(Res.string.always_on_top),
                     checked = alwaysOnTop,
                     onCheckedChange = {
                         alwaysOnTop = it
