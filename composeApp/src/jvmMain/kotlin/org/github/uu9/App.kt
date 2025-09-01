@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.github.uu9.reorderable.ReorderableItem
@@ -138,6 +139,13 @@ fun CheckEntry(
             checked = item.isChecked,
             onCheckedChange = onCheckedChange,
         )
-        Text(text = item.text)
+        Text(
+            text = item.text,
+            textDecoration = if (item.isChecked) {
+                TextDecoration.LineThrough
+            } else {
+                TextDecoration.None
+            }
+        )
     }
 }

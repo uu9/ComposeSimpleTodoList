@@ -43,6 +43,10 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "org.github.uu9"
             packageVersion = "1.0.0"
+
+            macOS {
+                dockName = "Todo List"
+            }
         }
     }
 }
